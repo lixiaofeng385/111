@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>表白</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+            background: linear-gradient(to bottom, #0A0A2A, #1A1A4A);
+            height: 100vh;
+            position: relative;
+        }
+        
+        .stars {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+        
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle infinite ease-in-out;
+        }
+        
+        @keyframes twinkle {
+            0%, 100% {
+                opacity: 0.3;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.2);
+            }
+        }
+        
+        .moon {
+            position: absolute;
+            top: 100px;
+            right: 100px;
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #F0F0F0, #E0E0E0);
+            border-radius: 50%;
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.8);
+            z-index: 2;
+        }
+        
+        .moon::before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            width: 80px;
+            height: 80px;
+            background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.8), transparent 70%);
+            border-radius: 50%;
+        }
+        
+        .top-text {
+            position: absolute;
+            top: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 32px;
+            font-family: 'STXingkai', 'STKaiti', 'Microsoft YaHei', serif;
+            font-weight: bold;
+            color: #FF6B6B;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            z-index: 100;
+            letter-spacing: 3px;
+        }
+        
+        .snow-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 10;
+        }
+        
+        .snowflake {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: fall linear infinite;
+        }
+        
+        @keyframes fall {
+            from {
+                transform: translateY(-10px) rotate(0deg);
+                opacity: 1;
+            }
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        .ground {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 150px;
+            background: #1A1A1A;
+            z-index: 20;
+        }
+        
+        .genshin-character {
+            position: absolute;
+            bottom: 150px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 350px;
+            z-index: 30;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            50% {
+                transform: translateX(-50%) translateY(-10px);
+            }
+        }
+        
+        .character-body {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 180px;
+            background: linear-gradient(135deg, #2A2A2A, #1A1A1A);
+            border-radius: 60px 60px 30px 30px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+        }
+        
+        .character-head {
+            position: absolute;
+            bottom: 180px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 140px;
+            background: #F5D7B2;
+            border-radius: 60px 60px 50px 50px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .character-face {
+            position: absolute;
+            top: 30px;
+            left: 10px;
+            width: 90px;
+            height: 80px;
+            background: linear-gradient(135deg, #F5D7B2, #F0C9A6);
+            border-radius: 45px 45px 40px 40px;
+            z-index: 31;
+        }
+        
+        .character-hair {
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 140px;
+            height: 120px;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            clip-path: polygon(0% 100%, 15% 30%, 25% 10%, 35% 40%, 45% 5%, 55% 40%, 65% 5%, 75% 40%, 85% 10%, 95% 30%, 100% 100%);
+            box-shadow: 0 -2px 20px rgba(255, 215, 0, 0.6);
+            z-index: 32;
+        }
+        
+        .character-hair-layer {
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 100px;
+            background: linear-gradient(135deg, #FFA500, #FF8C00);
+            clip-path: polygon(0% 100%, 20% 40%, 30% 20%, 40% 50%, 50% 15%, 60% 50%, 70% 20%, 80% 40%, 100% 100%);
+            box-shadow: 0 -2px 15px rgba(255, 165, 0, 0.4);
+            z-index: 31;
+        }
+        
+        .character-eyes {
+            position: absolute;
+            top: 35px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 70px;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .character-eye {
+            width: 25px;
+            height: 25px;
+            background: white;
+            border-radius: 50%;
+            border: 2px solid #333;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .character-pupil {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 12px;
+            height: 12px;
+            background: #333;
+            border-radius: 50%;
+        }
+        
+        .character-eye::before {
+            content: '';
+            position: absolute;
+            top: 5px;
+            left: 5px;
+            width: 5px;
+            height: 5px;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 8px 8px 0 0 white;
+        }
+        
+        .character-mouth {
+            position: absolute;
+            top: 85px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 45px;
+            height: 22px;
+            background: #E8B4A0;
+            border-radius: 0 0 22px 22px;
+        }
+        
+        .character-arms {
+            position: absolute;
+            top: 130px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 260px;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .character-arm {
+            width: 35px;
+            height: 120px;
+            background: linear-gradient(90deg, #1A1A1A, #0D0D0D);
+            border-radius: 17px;
+            position: relative;
+        }
+        
+        .character-arm.left {
+            transform: rotate(-25deg);
+        }
+        
+        .character-arm.right {
+            transform: rotate(50deg);
+        }
+        
+        .character-clothes {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 160px;
+            height: 120px;
+            background: linear-gradient(135deg, #2A2A2A, #1A1A1A);
+            border-radius: 80px 80px 0 0;
+            clip-path: polygon(0% 30%, 100% 30%, 100% 100%, 0% 100%);
+        }
+        
+        .character-clothes::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90px;
+            height: 45px;
+            background: linear-gradient(135deg, #4A90E2, #357ABD);
+            border-radius: 45px 45px 0 0;
+            opacity: 0.9;
+        }
+        
+        .character-clothes::after {
+            content: '';
+            position: absolute;
+            top: 65px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 30px;
+            background: linear-gradient(135deg, #FFD700, #FFA07A);
+            border-radius: 15px;
+            opacity: 0.8;
+        }
+        
+        .character-hands {
+            position: absolute;
+            top: 230px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 280px;
+            display: flex;
+            justify-content: space-between;
+            z-index: 40;
+        }
+        
+        .character-hand {
+            width: 30px;
+            height: 30px;
+            background: linear-gradient(135deg, #F5D7B2, #E8C4A0);
+            border-radius: 50%;
+        }
+        
+        .character-ear {
+            position: absolute;
+            top: 60px;
+            width: 20px;
+            height: 30px;
+            background: #F5D7B2;
+            border-radius: 10px 10px 15px 15px;
+            z-index: 31;
+        }
+        
+        .character-ear.left {
+            left: -10px;
+            transform: rotate(-10deg);
+        }
+        
+        .character-ear.right {
+            right: -10px;
+            transform: rotate(10deg);
+        }
+        
+        .character-cape {
+            position: absolute;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 160px;
+            height: 120px;
+            background: linear-gradient(135deg, #4A90E2, #357ABD);
+            border-radius: 80px 80px 0 0;
+            clip-path: polygon(0% 100%, 20% 30%, 50% 10%, 80% 30%, 100% 100%);
+            box-shadow: 0 4px 20px rgba(74, 144, 226, 0.6);
+            z-index: 29;
+            animation: cape-flow 4s ease-in-out infinite;
+        }
+        
+        @keyframes cape-flow {
+            0%, 100% {
+                transform: translateX(-50%) rotate(0deg);
+            }
+            50% {
+                transform: translateX(-50%) rotate(5deg);
+            }
+        }
+        
+        .character-glow {
+            position: absolute;
+            bottom: 150px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 180px;
+            height: 180px;
+            background: radial-gradient(circle, rgba(74, 144, 226, 0.2), transparent 70%);
+            border-radius: 50%;
+            z-index: 28;
+            animation: glow-pulse 3s ease-in-out infinite;
+        }
+        
+        @keyframes glow-pulse {
+            0%, 100% {
+                transform: translateX(-50%) scale(1);
+                opacity: 0.5;
+            }
+            50% {
+                transform: translateX(-50%) scale(1.05);
+                opacity: 0.7;
+            }
+        }
+        
+        .heart {
+            position: absolute;
+            bottom: 250px;
+            left: 50%;
+            transform: translateX(85px);
+            width: 160px;
+            height: 130px;
+            animation: pulse 1s infinite alternate;
+            z-index: 35;
+        }
+        
+        .heart::before,
+        .heart::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 120px;
+            background: linear-gradient(135deg, #FF6B6B, #FF4757);
+            border-radius: 80px 80px 0 0;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4);
+        }
+        
+        .heart::before {
+            left: 80px;
+            transform: rotate(-45deg);
+            transform-origin: 0 100%;
+        }
+        
+        .heart::after {
+            left: 0;
+            transform: rotate(45deg);
+            transform-origin: 100% 100%;
+        }
+        
+        .heart-text {
+            position: absolute;
+            top: 40%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 24px;
+            font-family: 'STXingkai', 'STKaiti', 'Microsoft YaHei', serif;
+            font-weight: bold;
+            text-align: center;
+            z-index: 51;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            width: 140px;
+            line-height: 1.3;
+        }
+        
+        @keyframes pulse {
+            0% {
+                transform: translateX(85px) scale(1);
+            }
+            100% {
+                transform: translateX(85px) scale(1.1);
+            }
+        }
+        
+        .name-display {
+            position: absolute;
+            bottom: 220px;
+            right: 30%;
+            font-size: 20px;
+            font-weight: bold;
+            color: #F5D7B2;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+            z-index: 50;
+        }
+        
+        .fireworks-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 5;
+        }
+        
+        .firework {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            animation: explode 2s ease-out forwards;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+        }
+        
+        @keyframes explode {
+            0% {
+                transform: scale(0);
+                opacity: 1;
+                box-shadow: 0 0 0 rgba(255, 255, 255, 0.8);
+            }
+            50% {
+                transform: scale(6);
+                opacity: 1;
+                box-shadow: 0 0 20px rgba(255, 255, 255, 0.8);
+            }
+            100% {
+                transform: scale(12);
+                opacity: 0;
+                box-shadow: 0 0 0 rgba(255, 255, 255, 0);
+            }
+        }
+        
+        .firework-particle {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            animation: particle-fall 2.5s ease-in forwards;
+            box-shadow: 0 0 8px rgba(255, 255, 255, 0.6);
+        }
+        
+        @keyframes particle-fall {
+            0% {
+                transform: translateY(0) scale(1) rotate(0deg);
+                opacity: 1;
+                box-shadow: 0 0 8px rgba(255, 255, 255, 0.6);
+            }
+            50% {
+                transform: translateY(100px) scale(0.8) rotate(180deg);
+                opacity: 0.8;
+                box-shadow: 0 0 4px rgba(255, 255, 255, 0.4);
+            }
+            100% {
+                transform: translateY(300px) scale(0) rotate(360deg);
+                opacity: 0;
+                box-shadow: 0 0 0 rgba(255, 255, 255, 0);
+            }
+        }
+        
+        .response-buttons {
+            position: absolute;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 40px;
+            z-index: 100;
+        }
+        
+        .response-buttons button {
+            padding: 12px 30px;
+            font-size: 20px;
+            font-weight: bold;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        #yesButton {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.4);
+        }
+        
+        #yesButton:hover {
+            background: linear-gradient(135deg, #45a049, #3d8b40);
+            box-shadow: 0 6px 20px rgba(76, 175, 80, 0.6);
+            transform: translateY(-2px);
+        }
+        
+        #noButton {
+            background: linear-gradient(135deg, #f44336, #da190b);
+            color: white;
+            box-shadow: 0 4px 15px rgba(244, 67, 54, 0.4);
+        }
+        
+        #noButton:hover {
+            background: linear-gradient(135deg, #da190b, #ba160c);
+            box-shadow: 0 6px 20px rgba(244, 67, 54, 0.6);
+            transform: translateY(-2px);
+        }
+        
+        .minion-cry {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0, 0, 0, 0.9);
+            padding: 40px;
+            border-radius: 20px;
+            z-index: 200;
+            text-align: center;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+        
+        .minion-face {
+            width: 200px;
+            height: 180px;
+            background: #FFEB3B;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            margin: 0 auto 20px;
+            position: relative;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .minion-eyes {
+            position: absolute;
+            top: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            display: flex;
+            justify-content: space-around;
+        }
+        
+        .minion-eye {
+            width: 40px;
+            height: 40px;
+            background: white;
+            border-radius: 50%;
+            border: 2px solid #333;
+            position: relative;
+        }
+        
+        .minion-eye::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 20px;
+            height: 20px;
+            background: #333;
+            border-radius: 50%;
+        }
+        
+        .minion-mouth {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 40px;
+            background: #333;
+            border-radius: 0 0 40px 40px;
+        }
+        
+        .minion-tears {
+            position: absolute;
+            top: 70px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 140px;
+            display: flex;
+            justify-content: space-around;
+        }
+        
+        .minion-tear {
+            width: 6px;
+            height: 20px;
+            background: #45B7D1;
+            border-radius: 3px;
+            animation: tear-fall 2s infinite;
+        }
+        
+        .minion-tear:nth-child(1) {
+            animation-delay: 0s;
+        }
+        
+        .minion-tear:nth-child(2) {
+            animation-delay: 0.5s;
+        }
+        
+        @keyframes tear-fall {
+            0% {
+                height: 0;
+                opacity: 1;
+            }
+            50% {
+                height: 20px;
+                opacity: 1;
+            }
+            100% {
+                height: 30px;
+                opacity: 0;
+            }
+        }
+        
+        .minion-text {
+            color: white;
+            font-size: 24px;
+            font-family: 'STXingkai', 'STKaiti', 'Microsoft YaHei', serif;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+        
+        .confirm-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 300;
+        }
+        
+        .modal-content {
+            background: linear-gradient(135deg, #1A1A2E, #16213E);
+            padding: 60px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+        
+        .modal-message {
+            font-size: 40px;
+            font-family: 'STXingkai', 'STKaiti', 'Microsoft YaHei', serif;
+            color: #FF6B6B;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            margin-bottom: 40px;
+        }
+        
+        .modal-btn {
+            padding: 15px 40px;
+            font-size: 24px;
+            font-family: 'STXingkai', 'STKaiti', 'Microsoft YaHei', serif;
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(76, 175, 80, 0.4);
+            transition: all 0.3s ease;
+        }
+        
+        .modal-btn:hover {
+            background: linear-gradient(135deg, #45a049, #3d8b40);
+            box-shadow: 0 8px 25px rgba(76, 175, 80, 0.6);
+            transform: translateY(-2px);
+        }
+        
+        /* 玫瑰花容器样式 */
+        .roses-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: grid;
+            grid-template-columns: repeat(11, 1fr);
+            grid-template-rows: repeat(9, 1fr);
+            gap: 5px;
+            padding: 20px;
+            background: rgba(26, 26, 46, 0.8);
+            z-index: 90;
+            display: none;
+        }
+        
+        .roses-container .message {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 40px;
+            font-family: 'STXingkai', 'STKaiti', 'Microsoft YaHei', serif;
+            color: #FF6B6B;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            z-index: 100;
+        }
+        
+        .roses-container .accept-btn {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 15px 40px;
+            font-size: 24px;
+            font-family: 'STXingkai', 'STKaiti', 'Microsoft YaHei', serif;
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(76, 175, 80, 0.4);
+            transition: all 0.3s ease;
+            z-index: 100;
+        }
+        
+        .roses-container .accept-btn:hover {
+            background: linear-gradient(135deg, #45a049, #3d8b40);
+            box-shadow: 0 8px 25px rgba(76, 175, 80, 0.6);
+            transform: translateX(-50%) translateY(-2px);
+        }
+        
+        /* 玫瑰样式 */
+        .rose {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: bloom 2s ease-in-out infinite alternate;
+        }
+        
+        .rose-petal {
+            position: absolute;
+            width: 25px;
+            height: 30px;
+            background: linear-gradient(135deg, #FF4757, #FF6B6B);
+            border-radius: 50% 50% 0 0;
+            transform-origin: bottom center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+        
+        .rose-petal:nth-child(1) { transform: rotate(0deg); }
+        .rose-petal:nth-child(2) { transform: rotate(45deg); }
+        .rose-petal:nth-child(3) { transform: rotate(90deg); }
+        .rose-petal:nth-child(4) { transform: rotate(135deg); }
+        .rose-petal:nth-child(5) { transform: rotate(180deg); }
+        .rose-petal:nth-child(6) { transform: rotate(225deg); }
+        .rose-petal:nth-child(7) { transform: rotate(270deg); }
+        .rose-petal:nth-child(8) { transform: rotate(315deg); }
+        
+        .rose-center {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: radial-gradient(circle, #FFD700, #FFA500);
+            border-radius: 50%;
+            z-index: 10;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.6);
+        }
+        
+        .rose-stem {
+            position: absolute;
+            bottom: 0;
+            width: 3px;
+            height: 45px;
+            background: linear-gradient(to top, #27AE60, #229954);
+            border-radius: 2px;
+        }
+        
+        .rose-leaf {
+            position: absolute;
+            width: 12px;
+            height: 16px;
+            background: linear-gradient(135deg, #27AE60, #229954);
+            border-radius: 0 50% 50% 0;
+            transform-origin: left center;
+        }
+        
+        .rose-leaf.left {
+            left: -2px;
+            bottom: 15px;
+            transform: rotate(45deg);
+        }
+        
+        .rose-leaf.right {
+            left: -2px;
+            bottom: 25px;
+            transform: rotate(-45deg);
+        }
+        
+        @keyframes bloom {
+            0% { transform: scale(0.9); }
+            100% { transform: scale(1.1); }
+        }
+    </style>
+</head>
+<body>
+    <div class="stars" id="stars"></div>
+    <div class="moon"></div>
+    <div class="snow-container" id="snowContainer"></div>
+    <div class="ground"></div>
+    <div class="genshin-character">
+        <div class="character-glow"></div>
+        <div class="character-body">
+            <div class="character-clothes"></div>
+        </div>
+        <div class="character-cape"></div>
+        <div class="character-head">
+            <div class="character-hair-layer"></div>
+            <div class="character-hair"></div>
+            <div class="character-face">
+                <div class="character-eyes">
+                    <div class="character-eye">
+                        <div class="character-pupil"></div>
+                    </div>
+                    <div class="character-eye">
+                        <div class="character-pupil"></div>
+                    </div>
+                </div>
+                <div class="character-mouth"></div>
+            </div>
+            <div class="character-ear left"></div>
+            <div class="character-ear right"></div>
+        </div>
+        <div class="character-arms">
+            <div class="character-arm left"></div>
+            <div class="character-arm right"></div>
+        </div>
+        <div class="character-hands">
+            <div class="character-hand"></div>
+            <div class="character-hand"></div>
+        </div>
+    </div>
+    <div class="heart">
+        <div class="heart-text">可以做我女朋友吗？</div>
+    </div>
+    <div class="name-display" id="nameDisplay">小美</div>
+    <div class="fireworks-container" id="fireworksContainer"></div>
+    <div class="response-buttons">
+        <button id="yesButton" onclick="handleYes()">可以</button>
+        <button id="noButton" onclick="handleNo()">不行</button>
+    </div>
+    <div class="minion-cry" id="minionCry">
+        <div class="minion-face">
+            <div class="minion-eyes">
+                <div class="minion-eye"></div>
+                <div class="minion-eye"></div>
+            </div>
+            <div class="minion-mouth"></div>
+            <div class="minion-tears">
+                <div class="minion-tear"></div>
+                <div class="minion-tear"></div>
+            </div>
+        </div>
+        <div class="minion-text">请不要拒绝我...</div>
+    </div>
+    
+    <!-- 玫瑰花容器 -->
+    <div class="roses-container" id="rosesContainer">
+        <div class="message">送给我的宝贝</div>
+        <button class="accept-btn" id="acceptBtn" onclick="handleAccept()">接受</button>
+    </div>
+    
+    <script>
+        // 全局变量
+        var noClickCount = 0;
+        
+        // 生成雪花
+        function createSnowflakes() {
+            var container = document.getElementById('snowContainer');
+            if (!container) return;
+            
+            var snowflakeCount = 50;
+            
+            for (var i = 0; i < snowflakeCount; i++) {
+                var snowflake = document.createElement('div');
+                snowflake.className = 'snowflake';
+                
+                // 随机大小
+                var size = Math.random() * 5 + 2;
+                snowflake.style.width = size + 'px';
+                snowflake.style.height = size + 'px';
+                
+                // 随机位置
+                snowflake.style.left = Math.random() * 100 + '%';
+                snowflake.style.top = Math.random() * 100 + '%';
+                
+                // 随机动画 duration
+                var duration = Math.random() * 10 + 5;
+                snowflake.style.animationDuration = duration + 's';
+                
+                // 随机延迟
+                snowflake.style.animationDelay = Math.random() * 10 + 's';
+                
+                container.appendChild(snowflake);
+            }
+        }
+        
+        // 生成烟花
+        function createFireworks() {
+            var container = document.getElementById('fireworksContainer');
+            if (!container) return;
+            
+            // 增加烟花频率
+            setInterval(function() {
+                // 每次创建1-3个烟花
+                var fireworkCount = Math.floor(Math.random() * 3) + 1;
+                
+                for (var f = 0; f < fireworkCount; f++) {
+                    // 创建烟花爆炸效果
+                    var firework = document.createElement('div');
+                    firework.className = 'firework';
+                    
+                    // 更多绚丽的颜色
+                    var colors = ['#FF6B6B', '#4ECDC4', '#45B7D1', '#FFA07A', '#98D8C8', '#FFD700', '#9370DB', '#FF69B4', '#32CD32', '#FF8C00', '#1E90FF', '#FF1493', '#FFD700', '#FFA500', '#FF6347', '#FF1493', '#9370DB', '#32CD32', '#1E90FF', '#FF69B4'];
+                    var color = colors[Math.floor(Math.random() * colors.length)];
+                    firework.style.background = color;
+                    
+                    // 随机位置
+                    var leftPos = Math.random() * 100;
+                    var topPos = Math.random() * 60;
+                    firework.style.left = leftPos + '%';
+                    firework.style.top = topPos + '%';
+                    
+                    container.appendChild(firework);
+                    
+                    // 直接使用计算的位置创建粒子，避免依赖DOM渲染
+                    setTimeout(function() {
+                        var containerRect = container.getBoundingClientRect();
+                        var x = (leftPos / 100) * containerRect.width;
+                        var y = (topPos / 100) * containerRect.height;
+                        
+                        createFireworkParticles(container, x, y, color);
+                        
+                        // 移除烟花
+                        if (firework.parentNode) {
+                            firework.remove();
+                        }
+                    }, 300);
+                }
+            }, 1000); // 每1秒创建一次烟花
+        }
+        
+        // 创建烟花粒子
+        function createFireworkParticles(container, x, y, color) {
+            // 增加粒子数量
+            var particleCount = Math.floor(Math.random() * 20) + 40;
+            
+            for (var i = 0; i < particleCount; i++) {
+                var particle = document.createElement('div');
+                particle.className = 'firework-particle';
+                
+                // 更多绚丽的颜色
+                var colors = ['#FF6B6B', '#4ECDC4', '#45B7D1', '#FFA07A', '#98D8C8', '#FFD700', '#9370DB', '#FF69B4', '#32CD32', '#FF8C00', '#1E90FF', '#FF1493', '#FFD700', '#FFA500', '#FF6347', '#FF1493', '#9370DB', '#32CD32', '#1E90FF', '#FF69B4'];
+                var particleColor = colors[Math.floor(Math.random() * colors.length)];
+                particle.style.background = particleColor;
+                
+                // 设置粒子位置
+                particle.style.left = x + 'px';
+                particle.style.top = y + 'px';
+                
+                // 添加动画延迟
+                particle.style.animationDelay = Math.random() * 0.5 + 's';
+                
+                // 随机大小
+                var size = Math.random() * 6 + 2;
+                particle.style.width = size + 'px';
+                particle.style.height = size + 'px';
+                
+                // 添加发光效果
+                particle.style.boxShadow = '0 0 10px ' + particleColor + ', 0 0 20px ' + particleColor + '33';
+                
+                container.appendChild(particle);
+                
+                // 3秒后移除粒子
+                setTimeout(function() {
+                    if (particle.parentNode) {
+                        particle.remove();
+                    }
+                }, 3000);
+            }
+        }
+        
+        // 生成星星
+        function createStars() {
+            var container = document.getElementById('stars');
+            if (!container) return;
+            
+            var starCount = 100;
+            
+            for (var i = 0; i < starCount; i++) {
+                var star = document.createElement('div');
+                star.className = 'star';
+                
+                // 随机大小
+                var size = Math.random() * 3 + 1;
+                star.style.width = size + 'px';
+                star.style.height = size + 'px';
+                
+                // 随机位置
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                
+                // 随机动画持续时间
+                var duration = Math.random() * 3 + 2;
+                star.style.animationDuration = duration + 's';
+                
+                // 随机延迟
+                star.style.animationDelay = Math.random() * 5 + 's';
+                
+                container.appendChild(star);
+            }
+        }
+        
+        // 初始化
+        window.onload = function() {
+            createStars();
+            createSnowflakes();
+            createFireworks();
+        };
+        
+        // 按钮点击处理
+        function handleYes() {
+            // 使用alert弹窗显示消息
+            alert('此生不负，倾心待你！');
+            
+            // 显示玫瑰花容器并创建玫瑰花
+            var rosesContainer = document.getElementById('rosesContainer');
+            if (rosesContainer) {
+                rosesContainer.style.display = 'grid';
+                createRoses();
+            }
+            
+            // 隐藏可以和不行两个按钮
+            var responseButtons = document.querySelector('.response-buttons');
+            if (responseButtons) {
+                responseButtons.style.display = 'none';
+            }
+        }
+        
+        // 创建玫瑰花
+        function createRoses() {
+            var container = document.getElementById('rosesContainer');
+            if (!container) return;
+            
+            // 清空容器中的玫瑰（保留消息和按钮）
+            var roses = container.querySelectorAll('.rose');
+            roses.forEach(function(rose) {
+                rose.remove();
+            });
+            
+            // 创建99朵玫瑰
+            for (var i = 0; i < 99; i++) {
+                var rose = document.createElement('div');
+                rose.className = 'rose';
+                
+                // 创建8个花瓣
+                for (var j = 0; j < 8; j++) {
+                    var petal = document.createElement('div');
+                    petal.className = 'rose-petal';
+                    rose.appendChild(petal);
+                }
+                
+                // 创建花心
+                var center = document.createElement('div');
+                center.className = 'rose-center';
+                rose.appendChild(center);
+                
+                // 创建花茎
+                var stem = document.createElement('div');
+                stem.className = 'rose-stem';
+                rose.appendChild(stem);
+                
+                // 创建叶子
+                var leaf1 = document.createElement('div');
+                leaf1.className = 'rose-leaf left';
+                stem.appendChild(leaf1);
+                
+                var leaf2 = document.createElement('div');
+                leaf2.className = 'rose-leaf right';
+                stem.appendChild(leaf2);
+                
+                container.appendChild(rose);
+            }
+        }
+        
+        // 处理接受按钮点击
+        function handleAccept() {
+            var loveMessage = document.createElement('div');
+            loveMessage.style.position = 'fixed';
+            loveMessage.style.top = '50%';
+            loveMessage.style.left = '50%';
+            loveMessage.style.transform = 'translate(-50%, -50%)';
+            loveMessage.style.fontSize = '50px';
+            loveMessage.style.fontFamily = 'Segoe UI, Roboto, Arial, Helvetica, sans-serif';
+            loveMessage.style.color = '#FF6B6B';
+            loveMessage.style.textShadow = '2px 2px 4px rgba(0, 0, 0, 0.5)';
+            loveMessage.style.background = 'rgba(0, 0, 0, 0.8)';
+            loveMessage.style.padding = '40px';
+            loveMessage.style.borderRadius = '20px';
+            loveMessage.style.zIndex = '9999'; // 确保显示在最前面
+            loveMessage.style.boxShadow = '0 0 20px rgba(255, 107, 107, 0.6)';
+            loveMessage.textContent = 'I LOVE YOU EVERY DAY,BABY!';
+            document.body.appendChild(loveMessage);
+            
+            // 5秒后自动关闭
+            setTimeout(function() {
+                if (loveMessage.parentNode) {
+                    loveMessage.remove();
+                }
+                // 关闭整个窗口
+                window.close();
+            }, 5000);
+        }
+        
+        function handleNo() {
+            noClickCount++;
+            
+            // 增大可以按钮
+            var yesButton = document.getElementById('yesButton');
+            if (yesButton) {
+                // 增大字体大小
+                var currentFontSize = parseFloat(getComputedStyle(yesButton).fontSize) || 20;
+                var newFontSize = currentFontSize * 1.1;
+                yesButton.style.fontSize = newFontSize + 'px';
+                
+                // 增大按钮大小
+                var currentScale = 1;
+                if (yesButton.style.transform) {
+                    var scaleMatch = yesButton.style.transform.match(/scale\(([0-9.]+)\)/);
+                    if (scaleMatch && scaleMatch[1]) {
+                        currentScale = parseFloat(scaleMatch[1]);
+                    }
+                }
+                var newScale = currentScale * 1.1;
+                yesButton.style.transform = 'scale(' + newScale + ')';
+                yesButton.style.transition = 'all 0.3s ease';
+            }
+            
+            // 检查是否点击了6次
+            if (noClickCount >= 6) {
+                // 显示小黄人哭脸
+                var minionCry = document.getElementById('minionCry');
+                if (minionCry) {
+                    minionCry.style.display = 'flex';
+                }
+            }
+        }
+    </script>
+</body>
+</html>
